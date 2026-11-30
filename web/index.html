@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio optimization on a liquid Indian equity universe: what survives out of sample</title>
+  <meta name="description" content="Markowitz minimum-variance and maximum-Sharpe, risk parity, Black-Litterman and a K-Means + genetic-algorithm pipeline, tested on simulated markets with known truth and through an Indian-cost backtest engine, with a 'what did not hold up' section.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23257de0%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%278%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27/%3E%3Cpath d=%27M16 8 V16 H24%27 stroke=%27white%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Portfolio optimization, out of sample</h1>
+    <p class="sub">Minimum variance, maximum Sharpe, risk parity, Black–Litterman and a K-Means + genetic-algorithm pipeline: how much of the promise is still there once estimation error, Indian costs and a benchmark that costs nothing are taken seriously.</p>
+  </div>
+  <nav class="links">
+    <button id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+    <a href="https://github.com/Virinchi8/nifty100-portfolio-optimization">Source on GitHub</a>
+  </nav>
+</header>
+
+<div class="banner" id="banner"><div id="banner-t"></div></div>
+
+<main>
+  <section class="panel wide" aria-labelledby="f-h">
+    <h2 id="f-h">What did not hold up</h2>
+    <p class="note">Every sentence is generated from the result files below, so it cannot drift from the numbers.</p>
+    <ul class="finds" id="finds"></ul>
+  </section>
+
+  <section class="panel wide" aria-labelledby="e-h">
+    <div class="row"><h2 id="e-h">Estimation error, measured against the truth</h2><div class="tabs" id="est-world" role="group" aria-label="Choose a world"></div></div>
+    <p class="note" id="e-desc"></p>
+    <div id="chart-ev" class="chart"></div>
+    <p class="note">Realised annual volatility of the minimum-variance portfolio, computed with the <i>true</i> covariance (log scale). “Unconstrained” allows short positions, which Indian delivery trading does not.</p>
+    <div id="chart-es" class="chart"></div>
+    <p class="note" id="es-desc"></p>
+    <details><summary>Data table</summary><div id="tbl-est"></div></details>
+  </section>
+
+  <section class="panel wide" aria-labelledby="b-h">
+    <div class="row"><h2 id="b-h">Backtests with Indian costs</h2><div class="tabs" id="bt-world" role="group" aria-label="Choose a world"></div></div>
+    <p class="note" id="b-desc"></p>
+    <h3 class="h3">Sharpe ratio minus the equal-weight benchmark’s, same markets (±2 standard errors)</h3>
+    <div id="forest"></div>
+    <div id="chart-eq" class="chart"></div>
+    <div id="tbl-bt"></div>
+  </section>
+
+  <section class="panel wide prose" aria-labelledby="how-h">
+    <h2 id="how-h">What is modelled, and what is not</h2>
+    <div id="how"></div>
+  </section>
+</main>
+<footer>Everything on this page is precomputed by <code>python/scripts/exp_estimation.py</code> and <code>exp_backtest.py</code> and drawn in your browser. Not investment advice.</footer>
+<div id="tip" class="tip" hidden></div>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
