@@ -5,7 +5,7 @@ genetic-algorithm pipeline, written from scratch (numpy/scipy), derived in [`doc
 and tested the way a sceptic would: against a **simulated market whose true mean and covariance are known**, so
 that luck can be separated from skill, and through an **Indian-cost backtest engine** with next-open fills.
 
-**Live dashboard:** *(added after deployment)*
+**Live dashboard:** https://nifty100-portfolio-optimization-virinchi8.vercel.app
 
 > **Status, stated plainly.**
 > - Every number below comes from *simulated* markets (100 stocks, 2,800 days, constant covariance, CAPM expected returns). Nothing here is evidence about the Indian market.
